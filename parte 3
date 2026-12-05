@@ -1,0 +1,10 @@
+## Parte C — Preguntas de cierre
+
+1. **¿Qué problema de los arreglos paralelos se evita al usar objetos `Producto`?**
+   Con arreglos paralelos los datos de un mismo producto quedan separados (un arreglo de nombres, otro de precios, otro de stocks) y pueden desalinearse. Con objetos, nombre, precio y stock viajan juntos en un solo `Producto`.
+
+2. **¿La función `vender` es estado o comportamiento? ¿Por qué?**
+   Es comportamiento, porque es una acción que el producto puede hacer; el stock es el estado que esa acción modifica.
+
+3. **¿Qué detalle del producto real abstraímos (dejamos fuera) en este modelo?**
+   Dejamos fuera color, marca, proveedor, código de barras y fecha de vencimiento, porque no se necesitan para este problema.
