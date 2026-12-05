@@ -1,0 +1,45 @@
+# Ejercicio — Modelar `Producto`
+
+## Parte A — En papel
+
+### 1. Abstracción
+
+Del concepto **Producto** en una tienda simple:
+
+| Esencial para el problema | Irrelevante (por ahora) |
+|---|---|
+| nombre | color |
+| precio | marca |
+| stock | proveedor |
+| | código de barras |
+| | fecha de vencimiento |
+
+Mínimo esencial pedido por la clase:
+
+- `nombre` (texto)
+- `precio` (número real)
+- `stock` (entero)
+
+### 2. Separar estado y comportamiento
+
+**Estado (¿qué datos tiene un producto?)**
+
+- nombre (texto)
+- precio (número real)
+- stock (entero)
+
+**Comportamiento (¿qué puede hacer / qué se puede preguntar?)**
+
+- mostrar datos: imprime nombre, precio y stock
+- ¿hay unidades disponibles?: responde si el stock es mayor que 0
+- descontar stock al vender: resta la cantidad vendida si alcanza
+
+### 3. Clase vs objeto
+
+1. La clase `Producto` es el molde que define qué datos (nombre, precio, stock) y qué operaciones (mostrar, disponible, vender) tiene cualquier producto.
+2. Dos objetos distintos de esa clase: `Lapiz` (precio 1500, stock 10) y `Borrador` (precio 800, stock 2).
+3. Dos productos con el mismo nombre siguen siendo objetos distintos porque cada uno ocupa su propio espacio en memoria y tiene su propio stock; vender uno no cambia el otro.
+
+---
+
+
