@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Producto {
+public:
+    string nombre;
+    double precio;
+    int stock;
+
+    void mostrar() const {
+        cout << "Producto: " << nombre
+             << " | Precio: " << precio
+             << " | Stock: " << stock << endl;
+    }
+
+    bool disponible() const {
+        return stock > 0;
+    }
+
+    bool vender(int cantidad) {
+        if (cantidad <= stock) {
+            stock -= cantidad;
+            return true;
+        }
+        return false;
+    }
+};
+
+int main() {
+    Producto p1;
+    p1.nombre = "Lapiz";
+    p1.precio = 1500;
+    p1.stock = 10;
+
+    Producto p2;
+    p2.nombre = "Borrador";
+    p2.precio = 800;
+    p2.stock = 2;
+
+    p1.mostrar();
+    p2.mostrar();
+
+    if (p1.vender(3)) {
+        cout << "Venta de 3 lapices: OK" << endl;
+    } else {
+        cout << "Venta de 3 lapices: FAIL" << endl;
+    }
+
+    if (p2.vender(5)) {
+        cout << "Venta de 5 borradores: OK" << endl;
+    } else {
+        cout << "Venta de 5 borradores: FAIL" << endl;
+    }
+
+    p1.mostrar();
+    p2.mostrar();
+
+    cout << "Lapiz disponible: " << (p1.disponible() ? "SI" : "NO") << endl;
+
+    return 0;
+}
